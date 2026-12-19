@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{科目}} · 期末复习知识点精讲（基于往年卷）</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#ffffff; --ink:#1f2937; --sub:#5b6577;
+    --line:#e3e8f0; --accent:#3b5bdb; --accent-soft:#eef2ff;
+    --teal:#0f766e; --teal-soft:#e6f6f3; --amber:#b45309; --amber-soft:#fff7e6;
+    --rose:#be123c; --rose-soft:#fff1f4;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8; font-size:15.5px;
+  }
+  .layout{display:flex; max-width:1280px; margin:0 auto; gap:24px; padding:0 20px 80px}
+  /* ---------- 侧边目录 ---------- */
+  nav.toc{
+    width:236px; flex:0 0 236px; position:sticky; top:20px; align-self:flex-start;
+    max-height:calc(100vh - 40px); overflow-y:auto;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px 14px; margin-top:24px; font-size:13px;
+  }
+  nav.toc h4{margin:0 0 8px; font-size:12px; letter-spacing:.08em; color:var(--sub); font-weight:600}
+  nav.toc a{display:block; color:var(--sub); text-decoration:none; padding:4px 8px; border-radius:7px; line-height:1.5}
+  nav.toc a:hover{background:var(--accent-soft); color:var(--accent)}
+  nav.toc a.sub{padding-left:18px; font-size:12.3px; color:#7a8496}
+  /* ---------- 主体 ---------- */
+  main{flex:1; min-width:0; margin-top:24px}
+  .hero{
+    background:linear-gradient(135deg,#26346b 0%,#3b5bdb 55%,#5b7cfa 100%);
+    color:#fff; border-radius:18px; padding:30px 34px; margin-bottom:22px;
+  }
+  .hero h1{margin:0 0 6px; font-size:26px; letter-spacing:.02em}
+  .hero p{margin:0; opacity:.9; font-size:14px}
+  .hero .chips{margin-top:14px; display:flex; flex-wrap:wrap; gap:8px}
+  .chip{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); padding:3px 11px; border-radius:999px; font-size:12.5px}
+  section.card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:24px 28px 20px; margin-bottom:20px; scroll-margin-top:16px;
+  }
+  h2{font-size:20px; margin:0 0 4px; display:flex; align-items:center; gap:10px}
+  h2 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:9px; background:var(--accent); color:#fff;
+    font-size:14px; flex:0 0 30px;
+  }
+  h3{font-size:16px; margin:20px 0 6px; color:#1e3a8a; border-left:4px solid var(--accent); padding-left:10px}
+  h4{font-size:14.5px; margin:14px 0 4px; color:var(--teal)}
+  p{margin:6px 0}
+  ul,ol{margin:6px 0 10px; padding-left:22px}
+  li{margin:3px 0}
+  table{border-collapse:collapse; width:100%; margin:10px 0 14px; font-size:13.8px}
+  th,td{border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top}
+  th{background:#f3f6fc; font-weight:600; color:#334155}
+  tr:nth-child(even) td{background:#fafbfe}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace; font-size:13px; background:#f1f4f9; padding:1px 5px; border-radius:5px; color:#334155}
+  .f{
+    font-family:"Cambria Math","Times New Roman",Georgia,serif; font-style:italic;
+    background:#f6f8fc; border:1px solid #e5eaf3; border-radius:8px;
+    padding:8px 14px; margin:8px 0; display:block; font-size:15px; color:#1e293b;
+    overflow-x:auto; white-space:nowrap;
+  }
+  .f b{font-style:normal}
+  .tag{display:inline-block; font-size:12px; padding:1px 9px; border-radius:999px; margin-right:6px; font-weight:600; vertical-align:2px}
+  .tag.q{background:var(--accent-soft); color:var(--accent)}
+  .tag.w{background:var(--rose-soft); color:var(--rose)}
+  .tag.k{background:var(--teal-soft); color:var(--teal)}
+  .box{border-radius:10px; padding:10px 14px; margin:10px 0; font-size:14.2px}
+  .box.q{background:var(--accent-soft); border-left:4px solid var(--accent)}
+  .box.w{background:var(--rose-soft); border-left:4px solid var(--rose)}
+  .box.k{background:var(--teal-soft); border-left:4px solid var(--teal)}
+  .box.a{background:var(--amber-soft); border-left:4px solid var(--amber)}
+  .box b{font-weight:600}
+  /* ---------- 配套练习 ---------- */
+  .practice{margin-top:24px; border-top:2px dashed #c7d2fe; padding-top:14px}
+  .practice .p-title{font-size:15.5px; font-weight:700; color:#1e3a8a; margin:0 0 8px}
+  .ex{border:1px solid var(--line); border-radius:12px; padding:11px 15px; margin:10px 0}
+  .ex.orig{background:#fffdf7; border-left:4px solid var(--amber)}
+  .ex.newq{background:#f8fefc; border-left:4px solid var(--teal)}
+  .ex .src{font-size:12.5px; color:var(--sub); margin-bottom:4px; display:flex; gap:6px; align-items:center; flex-wrap:wrap}
+  .badge{font-size:11.5px; font-weight:700; padding:1px 9px; border-radius:999px; color:#fff; white-space:nowrap}
+  .badge.o{background:var(--amber)} .badge.n{background:var(--teal)}
+  .ex p{margin:4px 0; font-size:14.2px}
+  .ex ol,.ex ul{font-size:14.2px; margin:4px 0 6px}
+  details{margin-top:8px; border:1px dashed #cbd5e1; border-radius:9px; background:#fff; padding:0 12px}
+  details summary{cursor:pointer; padding:7px 0; font-size:13.5px; color:var(--accent); font-weight:600; list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▸ "}
+  details[open] summary::before{content:"▾ "}
+  details[open] summary{border-bottom:1px dashed var(--line); margin-bottom:6px}
+  details .sol{font-size:14px; padding-bottom:8px}
+  details .sol b{color:#0f766e}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .mini{background:#fafbfe; border:1px solid var(--line); border-radius:12px; padding:12px 15px}
+  .mini h4{margin-top:0}
+  .steps{counter-reset:s; list-style:none; padding-left:0}
+  .steps li{counter-increment:s; position:relative; padding-left:34px; margin:6px 0}
+  .steps li::before{
+    content:counter(s); position:absolute; left:0; top:2px; width:22px; height:22px;
+    background:var(--accent); color:#fff; border-radius:50%; font-size:12px;
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+  .bar-row{display:flex; align-items:center; gap:10px; margin:5px 0; font-size:13.5px}
+  .bar-label{width:150px; flex:0 0 150px; text-align:right; color:#334155}
+  .bar-track{flex:1; background:#eef2f8; border-radius:6px; height:18px; overflow:hidden}
+  .bar-fill{height:100%; border-radius:6px; background:linear-gradient(90deg,#5b7cfa,#3b5bdb)}
+  .bar-val{width:78px; flex:0 0 78px; color:var(--sub); font-size:12.5px}
+  .ans{font-size:14px}
+  .ans .q-item{border-bottom:1px dashed var(--line); padding:8px 0}
+  .ans .q-item:last-child{border-bottom:none}
+  .ans .q-item b{color:var(--accent)}
+  footer{text-align:center; color:#94a3b8; font-size:12.5px; margin-top:30px}
+  @media (max-width:900px){
+    .layout{flex-direction:column; padding:0 12px 60px}
+    nav.toc{position:static; width:100%; flex:none; max-height:none; margin-top:12px}
+    .grid2{grid-template-columns:1fr}
+    .bar-label{width:110px; flex-basis:110px; font-size:12px}
+  }
+  @media print{
+    nav.toc{display:none} body{background:#fff} .layout{display:block}
+    section.card{break-inside:avoid; border:none; padding:10px 0}
+    .hero{background:#26346b !important; -webkit-print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc">
+  <h4>目录</h4>
+  <a href="#s0">0 试卷结构与考频</a>
+  <a href="#s1">1 {{章节一：按考频排序的第一个知识点}}</a>
+  <a href="#s2">2 {{章节二}}</a>
+  <!-- 每新增一章：复制一行 <a href="#sN">N 章节名</a>，并保证与正文 section 的 id 一一对应 -->
+</nav>
+
+<main>
+  <div class="hero">
+    <h1>{{科目}} · 期末复习知识点精讲</h1>
+    <p>依据 {{往年卷文件名 / 年份}} 整理 · 概念 / 原理 / 考法 / 易混点</p>
+    <div class="chips">
+      <span class="chip">{{N}} 套往年卷</span>
+      <span class="chip">{{M}} 个核心模块</span>
+      <span class="chip">{{K}} 组配套练习（原题 + 新编）</span>
+      <span class="chip">选中文字可高亮 / 加粗 / 备注</span>
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       组件速查（详见 references/html-conventions.md）
+       h2>span.num        章标题，num 是圆形编号
+       h3 / h4            小节标题（h3 会被计入标注块，h4 也是）
+       span.f             公式块（不换行、可横向滚动）
+       div.box q/w/k/a    提示框：q=计算模板  w=易混/易错  k=记忆口诀  a=结论
+       div.bar-row        考频条形图（bar-label / bar-track>bar-fill / bar-val）
+       table              对照表（表头用 th）
+       figure.fig         内嵌 SVG 插图 + figcaption
+       div.practice       配套练习：div.ex.orig 原题 + div.ex.newq 新编 + details 折叠答案
+       ================================================================== -->
+
+  <!-- ================= 0 ================= -->
+  <section class="card" id="s0">
+    <h2><span class="num">0</span>试卷结构与考频分析</h2>
+    <p>先用一段话说明这份材料依据的卷子（几套、什么题型、多少分），再给考频：</p>
+    <table>
+      <tr><th style="width:16%">题型</th><th>{{第一套：年份 / 学校 / 卷别}}</th><th>{{第二套}}</th></tr>
+      <tr><td><b>选择题</b></td><td>{{题量 × 分值，考查风格}}</td><td>{{…}}</td></tr>
+      <tr><td><b>填空题</b></td><td>{{…}}</td><td>{{…}}</td></tr>
+      <tr><td><b>简答题</b></td><td>{{…}}</td><td>{{…}}</td></tr>
+      <tr><td><b>计算题</b></td><td>{{…}}</td><td>{{…}}</td></tr>
+    </table>
+
+    <h3>考点出现频次（{{N}} 套卷合计）</h3>
+    <div class="bar-row"><div class="bar-label">{{考点 A}}</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">{{10 处（含 2 道大题）}}</div></div>
+    <div class="bar-row"><div class="bar-label">{{考点 B}}</div><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><div class="bar-val">{{7 处}}</div></div>
+    <div class="bar-row"><div class="bar-label">{{考点 C}}</div><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><div class="bar-val">{{4 处}}</div></div>
+    <!-- bar-fill 的 width 用「该考点次数 ÷ 最高次数」换算成百分比；bar-val 写清次数与是否含大题 -->
+
+    <div class="box a"><b>结论：</b>复习优先级 = {{考点 A（必考大题）}} ＞ {{考点 B、C}} ＞ {{考点 D}}。{{哪几类大题必须能手算}}。</div>
+  </section>
+
+  <!-- ================= 1 ================= -->
+  <section class="card" id="s1">
+    <h2><span class="num">1</span>{{章节标题}}</h2>
+
+    <h3>1.1 {{小节：基本概念}}</h3>
+    <p>用 2–4 句话把定义说清楚，<strong>最关键的一句加粗</strong>，其余正常字重。首次出现的英文缩写写全称。</p>
+    <ul>
+      <li><b>要点一</b>：……</li>
+      <li><b>要点二</b>：……</li>
+    </ul>
+    <span class="f">{{核心公式 A}}　　{{核心公式 B}}</span>
+    <div class="box k"><span class="tag k">记忆</span>{{口诀、判别步骤、容易背反的顺序}}</div>
+    <div class="box w"><span class="tag w">易错</span>{{最常见的错法}} + 为什么错 + {{真题里怎么考}}。</div>
+
+    <h3>1.2 {{小节：常见考法与对照}}</h3>
+    <table>
+      <tr><th>对比项</th><th>{{对象 A}}</th><th>{{对象 B}}</th></tr>
+      <tr><td>定义</td><td>……</td><td>……</td></tr>
+      <tr><td>典型考法</td><td>……</td><td>……</td></tr>
+    </table>
+    <div class="box q"><span class="tag q">计算模板（{{年份}}·{{题型}}）</span>① 先……；② 再……；③ 代入得 <b>{{算好的结果}}</b>。{{易漏的一步}}。</div>
+
+    <figure class="fig">
+      <svg viewBox="0 0 680 230" role="img" aria-label="{{图的简短说明}}">
+        <title>{{图标题}}</title>
+        <desc>{{这张图在讲什么、横纵轴是什么、结论是什么}}</desc>
+        <line x1="80" y1="190" x2="600" y2="190" stroke="#cbd5e1" stroke-width="1"/>
+        <line x1="80" y1="30" x2="80" y2="190" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="66" y="36" font-size="12" fill="#64748b" font-family="-apple-system,PingFang SC,sans-serif">y</text>
+        <text x="596" y="208" font-size="12" fill="#64748b" text-anchor="end" font-family="-apple-system,PingFang SC,sans-serif">x</text>
+        <polyline points="80,190 180,160 280,120 380,80 480,55 580,45" fill="none" stroke="#3b5bdb" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="380" cy="80" r="4.2" fill="#e8590c"/>
+        <text x="390" y="74" font-size="11" fill="#475569" font-family="-apple-system,PingFang SC,sans-serif">{{标注}}</text>
+      </svg>
+      <figcaption>图 1-1　{{图注：这张图说明什么、怎么看（颜色/虚实线的含义）}}。</figcaption>
+    </figure>
+
+    <!-- 提示：① 本节若要「在前面插入新小节」，请先给后面的块写死 data-bid（s1-xx），
+         否则新块会让自动编号整体后移，旧标注会错位；② 给已有节追加补充题时，直接在 practice 末尾
+         再加一个 <div class="ex newq">（题号接着编），不要插进原题中间——末尾追加不影响任何旧编号。
+         做法见 references/html-conventions.md 第 4 节。 -->
+
+    <div class="practice">
+      <div class="p-title">📝 配套练习（知识点 1）</div>
+      <div class="ex orig">
+        <div class="src"><span class="badge o">原题</span> {{第几套}} · {{题型}} {{题号}}</div>
+        <p><b>1.</b>{{原题题干，一字不改地抄；有图就在题干前放 figure.fig}}</p>
+        <details><summary>查看原题答案与解析</summary><div class="sol">
+          <p><b>1.</b> {{答案 + 关键步骤；计算题写出代入过程}}</p>
+        </div></details>
+      </div>
+      <div class="ex newq">
+        <div class="src"><span class="badge n">新编</span> 变式练习（换一组数据，考同一套公式）</div>
+        <p><b>1.</b>{{新编题：同考点、同难度、换数据或换问法}}</p>
+        <details><summary>查看新题答案与解析</summary><div class="sol">
+          <p><b>1.</b> {{答案；新编题必须自己先算一遍并验算}}</p>
+        </div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2 ================= -->
+  <section class="card" id="s2">
+    <h2><span class="num">2</span>{{章节标题}}</h2>
+    <p>{{……按 1.1 / 1.2 的结构重复；每节末尾挂一组 practice；全部章节写完再收尾}}</p>
+  </section>
+
+  <footer>基于 {{往年卷文件名}} 整理 · 祝复习顺利</footer>
+
+</main>
+</div>
+
+
+<style>
+/* ============ 插图 ============ */
+.fig{margin:14px 0 16px; padding:14px 16px 10px; border:1px solid var(--line); border-radius:14px; background:#fbfcff}
+.fig svg{display:block; width:100%; height:auto; max-width:720px; margin:0 auto}
+.fig figcaption{font-size:12.5px; color:var(--sub); text-align:center; line-height:1.7; margin-top:6px}
+/* ============ 标注系统（高亮 / 加粗 / 备注） ============ */
+.ann{cursor:pointer; border-radius:3px; transition:background .15s ease, box-shadow .15s ease}
+.ann-hl{background:var(--hl,#ffe066); padding:1px 0; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.ann-bold{font-weight:700; color:#0b1220; text-decoration:underline; text-decoration-color:rgba(59,91,219,.55); text-decoration-thickness:1.5px; text-underline-offset:4px}
+.ann-note{border-bottom:1.5px dashed #d97706; padding:0 0 1px; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.ann:hover{filter:brightness(.96)}
+.ann.active{box-shadow:0 0 0 2px rgba(59,91,219,.55); border-radius:4px}
+.ann.flash{animation:annFlash 1.1s ease}
+@keyframes annFlash{0%,100%{box-shadow:0 0 0 0 rgba(59,91,219,0)} 35%{box-shadow:0 0 0 4px rgba(59,91,219,.55)}}
+.ann-dot{display:inline-flex; align-items:center; justify-content:center; min-width:15px; height:15px; margin-left:2px; padding:0 4px; border-radius:8px; background:#d97706; color:#fff; font-size:10px; font-weight:700; line-height:1; vertical-align:super; font-style:normal; text-decoration:none; user-select:none}
+.ann-dot::before{content:attr(data-n)}
+#ann-toolbar{position:fixed; z-index:9999; display:none; align-items:center; gap:4px; background:#1f2937; color:#fff; border-radius:11px; padding:5px 7px; box-shadow:0 10px 28px rgba(15,23,42,.28); font-size:13px; user-select:none}
+#ann-toolbar.show{display:flex}
+#ann-toolbar .tb-lab{font-size:12px; color:#cbd5e1; padding:0 2px}
+#ann-toolbar button{display:inline-flex; align-items:center; gap:4px; background:transparent; border:none; color:#f8fafc; font-size:13px; padding:5px 9px; border-radius:8px; cursor:pointer; font-family:inherit; line-height:1.2}
+#ann-toolbar button:hover{background:rgba(255,255,255,.14)}
+#ann-toolbar button.dot{width:20px; height:20px; padding:0; border-radius:50%; background:var(--c,#ffe066); border:2px solid rgba(255,255,255,.35)}
+#ann-toolbar button.dot:hover{transform:scale(1.12); background:var(--c)}
+#ann-toolbar .tb-sep{width:1px; height:18px; background:rgba(255,255,255,.22); margin:0 2px}
+#ann-pop{position:fixed; z-index:10000; width:308px; max-width:calc(100vw - 16px); display:none; background:#fff; border:1px solid #e3e8f0; border-radius:13px; box-shadow:0 14px 36px rgba(15,23,42,.2); font-size:13.5px; color:#1f2937; overflow:hidden}
+#ann-pop.show{display:block}
+.pop-head{display:flex; align-items:center; gap:8px; padding:9px 12px 6px}
+.pop-badge{font-size:11.5px; font-weight:700; padding:1px 8px; border-radius:999px; white-space:nowrap}
+.pop-badge.highlight{background:#fff3bf; color:#92400e}
+.pop-badge.bold{background:#e0e7ff; color:#3730a3}
+.pop-badge.note{background:#ffedd5; color:#c2410c}
+.pop-time{font-size:11.5px; color:#94a3b8}
+.pop-x{margin-left:auto; border:none; background:transparent; font-size:18px; line-height:1; color:#94a3b8; cursor:pointer; padding:0 3px; border-radius:6px}
+.pop-x:hover{color:#1f2937; background:#f1f5f9}
+.pop-quote{padding:0 12px 8px; font-size:12.5px; color:#64748b; line-height:1.6; border-bottom:1px dashed #e2e8f0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+.pop-body{padding:10px 12px}
+.pop-body textarea{width:100%; min-height:84px; resize:vertical; border:1px solid #cbd5e1; border-radius:9px; padding:8px 10px; font:inherit; font-size:13.5px; line-height:1.6; color:#1f2937; outline:none; box-sizing:border-box; display:block}
+.pop-body textarea:focus{border-color:#3b5bdb; box-shadow:0 0 0 3px rgba(59,91,219,.12)}
+.note-text{white-space:normal; word-break:break-word; line-height:1.7; font-size:13.5px; color:#1f2937}
+.muted{color:#94a3b8; font-size:12.5px}
+.pop-foot{display:flex; align-items:center; gap:6px; padding:8px 12px 11px; border-top:1px solid #f1f5f9}
+.pop-meta{font-size:11.5px; color:#94a3b8}
+.spacer{flex:1}
+.btn{font-family:inherit; font-size:12.5px; padding:4px 11px; border-radius:8px; border:1px solid #dbe2ee; background:#fff; color:#334155; cursor:pointer; line-height:1.5}
+.btn:hover{background:#f1f5f9}
+.btn.primary{background:#3b5bdb; border-color:#3b5bdb; color:#fff}
+.btn.primary:hover{background:#324fc4}
+.btn.danger{color:#be123c; border-color:#fecdd3}
+.btn.danger:hover{background:#fff1f4}
+.swatch-row{display:flex; align-items:center; gap:8px}
+.swatch-row .dot{width:22px; height:22px; border-radius:50%; background:var(--c); border:2px solid #fff; box-shadow:0 0 0 1px #dbe2ee; cursor:pointer; padding:0}
+.swatch-row .dot.on{box-shadow:0 0 0 2px #3b5bdb}
+#ann-fab{position:fixed; right:22px; bottom:22px; z-index:9998; display:inline-flex; align-items:center; gap:6px; background:#1f2937; color:#fff; border:none; border-radius:999px; padding:10px 16px; font-size:13.5px; font-family:inherit; cursor:pointer; box-shadow:0 8px 22px rgba(15,23,42,.28)}
+#ann-fab:hover{background:#111827}
+.fab-n{display:inline-flex; align-items:center; justify-content:center; min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:#f59e0b; color:#fff; font-size:11px; font-weight:700}
+#ann-drawer{position:fixed; top:0; right:0; z-index:10001; width:352px; max-width:94vw; height:100vh; background:#fff; box-shadow:-10px 0 34px rgba(15,23,42,.18); transform:translateX(105%); transition:transform .26s ease; display:flex; flex-direction:column; font-size:13.5px; color:#1f2937}
+#ann-drawer.open{transform:none}
+.dr-head{display:flex; align-items:center; gap:8px; padding:16px 16px 12px; border-bottom:1px solid #eef2f7}
+.dr-head b{font-size:15px; color:#1e293b}
+.dr-count{font-size:12px; color:#94a3b8}
+.dr-body{flex:1; overflow-y:auto; padding:10px 12px}
+.dr-item{border:1px solid #e8edf5; border-radius:11px; padding:10px 12px; margin-bottom:10px; background:#fcfdff}
+.dr-item.orphan{background:#fff8f8; border-color:#fecdd3}
+.dr-top{display:flex; align-items:flex-start; gap:6px; flex-wrap:wrap; margin-bottom:5px}
+.dr-note-txt{font-size:13.5px; color:#1f2937; line-height:1.6; white-space:pre-wrap; word-break:break-word; flex:1; min-width:120px}
+.dr-quote{font-size:12.5px; color:#64748b; line-height:1.6; margin-bottom:6px}
+.dr-warn{font-size:12px; color:#be123c; margin-bottom:6px}
+.dr-foot{display:flex; align-items:center; gap:6px}
+.dr-time{font-size:11.5px; color:#94a3b8}
+.dr-empty{padding:36px 18px; text-align:center; color:#94a3b8; line-height:1.9; font-size:13px}
+.dr-foot-bar{display:flex; gap:8px; padding:12px 14px; border-top:1px solid #eef2f7; background:#fafbfe; flex-wrap:wrap}
+#ann-toast{position:fixed; left:50%; bottom:76px; transform:translate(-50%, 12px); z-index:10002; background:#1f2937; color:#fff; font-size:13px; padding:8px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s}
+#ann-toast.show{opacity:1; transform:translate(-50%,0)}
+.ann-save{position:fixed; left:16px; bottom:18px; z-index:9998; font-size:12px; line-height:1.4; padding:5px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.94); color:#64748b; box-shadow:0 2px 8px rgba(15,23,42,.06); cursor:pointer; max-width:62vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ann-save.ok{color:#0f766e; border-color:#99f6e4; background:#f0fdfa}
+.ann-save.warn{color:#b45309; border-color:#fcd34d; background:#fffbeb}
+.ann-save.err{color:#b91c1c; border-color:#fca5a5; background:#fef2f2; font-weight:600}
+#ann-save-banner{position:fixed; left:50%; top:12px; transform:translateX(-50%); z-index:10003; display:none; align-items:center; gap:10px; max-width:min(92vw,860px); padding:10px 14px; border-radius:12px; background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; font-size:13px; line-height:1.6; box-shadow:0 8px 24px rgba(153,27,27,.16)}
+#ann-save-banner button{flex:none; border:1px solid #fca5a5; background:#fff; color:#991b1b; border-radius:8px; padding:4px 10px; font-size:12px; cursor:pointer}
+.dr-save{flex:1 0 100%; font-size:12px; color:#64748b; margin-bottom:2px; line-height:1.5}
+.dr-save.ok{color:#0f766e} .dr-save.warn{color:#b45309} .dr-save.err{color:#b91c1c; font-weight:600}
+/* ---------- 保存状态面板（左下角状态点开） ---------- */
+#save-panel{position:fixed; inset:0; z-index:10010; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(15,23,42,.42)}
+#save-panel.show{display:flex}
+#save-panel .sp-card{width:min(94vw,560px); max-height:86vh; overflow:auto; background:#fff; border-radius:16px; padding:16px 20px 14px; box-shadow:0 24px 64px rgba(15,23,42,.3); color:#334155; font-size:13.5px; line-height:1.75}
+.sp-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px}
+.sp-head b{font-size:15px; color:#0f172a}
+.sp-x{border:none; background:#f1f5f9; color:#64748b; width:26px; height:26px; border-radius:8px; font-size:13px; cursor:pointer; line-height:1; flex:none}
+.sp-x:hover{background:#e2e8f0; color:#0f172a}
+.sp-rows{border-top:1px dashed #e2e8f0; padding-top:8px}
+.sp-row{display:flex; gap:10px; justify-content:space-between; align-items:baseline}
+.sp-row .k{color:#64748b; flex:none}
+.sp-row .v{text-align:right; color:#0f172a; word-break:break-all}
+.sp-row .v.ok{color:#0f766e; font-weight:600}
+.sp-row .v.bad{color:#b91c1c; font-weight:600}
+.sp-sec{margin-top:12px; border-top:1px dashed #e2e8f0; padding-top:10px}
+.sp-sec-t{font-size:12.5px; font-weight:700; color:#1e3a8a; margin-bottom:6px}
+.sp-file{display:flex; align-items:center; gap:10px; border:1px solid #dbe4f0; border-radius:10px; padding:8px 12px; margin:6px 0; background:#f8fafc; cursor:pointer; user-select:none; -webkit-user-select:none}
+.sp-file:hover{background:#eef4ff; border-color:#b9cdf5}
+.sp-file:active{background:#e0eaff}
+.sp-ico{font-size:18px; line-height:1; flex:none}
+.sp-meta{min-width:0; display:flex; flex-direction:column; text-align:left}
+.sp-fname{font-weight:600; color:#0f172a; font-size:13.5px}
+.sp-fpath{font-size:11.5px; color:#64748b; overflow-wrap:anywhere; line-height:1.45}
+.sp-tip{font-size:12px; color:#64748b; line-height:1.7; margin-top:4px}
+.sp-ok{margin-top:10px; border-radius:10px; background:#f0fdfa; border:1px solid #99f6e4; color:#0f766e; padding:8px 12px; font-size:12.5px; line-height:1.7; overflow-wrap:anywhere}
+.sp-ok code{font-size:12px}
+.sp-foot{margin-top:10px; padding-top:8px; border-top:1px dashed #e2e8f0; font-size:12px; color:#94a3b8}
+@media print{ #ann-toolbar,#ann-pop,#ann-drawer,#ann-fab,#ann-toast,#ann-save,#ann-save-banner,#save-panel{display:none!important} }
+</style>
+
+<!-- 标注快照：localStorage 按来源（协议+主机+端口）隔离，换端口 / 换浏览器读不到旧标注时自动恢复。
+     部署保存服务后可用 scripts/refresh_seed.py 刷新为最新数据；不要手动改坏 JSON。 -->
+<script type="application/json" id="ml-ann-seed">{"v":1,"seq":0,"annotations":[],"notes":{}}</script>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= 1. 配置与状态 ================= */
+var KEY = 'review-guide-annotations-v1';
+var COLORS = { yellow:'#ffe066', green:'#b2f2bb', blue:'#a5d8ff', pink:'#ffc9de' };
+/* 可标注的「块」：段落 / 列表项 / 表格单元 / 标题 / 公式 / 来源行 / 题干 / 提示框（均取最内层） */
+var BLOCK_SEL = 'main p, main li, main td, main th, main h3, main h4, main .f, main .src, main .q-item, main .box';
+
+var state = { v:1, seq:0, annotations:[], notes:{} };
+var origHTML = {};      // bid -> 该块最初的 innerHTML（渲染前快照，保证原内容零损毁）
+var allBlocks = [];
+var activeGid = null;
+var popMode = 'view';
+
+/* 自动保存：浏览器 localStorage + 本地保存服务（127.0.0.1:51803，data/annotations.json）+ 内嵌快照恢复 */
+var SAVE_URL = 'http://127.0.0.1:51803/api/annotations';
+/* 标注保存服务目录的绝对路径：file:// 打开时按页面同级「标注保存服务」推导；
+   http 预览（端口每次都变）时用这里的值。部署脚本 scripts/setup_annot_service.py 会自动回填；
+   未部署保存服务就留空（面板只提示，不会给出打不开的入口）。 */
+var SVC_DIR_DEFAULT = '';
+var saveInfo = { local: null, server: null, inflight: false, dirty: false, timer: null, lastOkAt: 0, err: '', bannerClosed: false, userDirty: false, syncing: false };
+
+/* ================= 2. 基础工具 ================= */
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function uid(p){ state.seq = (state.seq || 0) + 1; return p + Date.now().toString(36) + state.seq.toString(36); }
+function pad(n){ return String(n).padStart(2, '0'); }
+function nowStr(t){ var d = new Date(t || Date.now()); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function blockEl(bid){ return document.querySelector('[data-bid="' + bid + '"]'); }
+function toast(msg){
+  var t = document.getElementById('ann-toast');
+  if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2300);
+}
+function clearSelection(){ var s = window.getSelection(); if (s && s.removeAllRanges) s.removeAllRanges(); }
+
+/* ================= 3. 块识别与稳定锚点 ================= */
+function collectBlocks(){
+  var raw = Array.prototype.slice.call(document.querySelectorAll(BLOCK_SEL));
+  allBlocks = raw.filter(function(el){
+    if (el.closest('summary')) return false;                 // 摘要行不标注，避免和折叠交互冲突
+    for (var i = 0; i < raw.length; i++){
+      var o = raw[i];
+      if (o !== el && el.contains(o)) return false;          // 只保留最内层块，防止嵌套重复
+    }
+    return true;
+  });
+  var cnt = {}, fixed = {};
+  allBlocks.forEach(function(el){ var p = el.getAttribute('data-bid'); if (p) fixed[p] = 1; });   // 手工固定的锚点保持不动
+  allBlocks.forEach(function(el){
+    if (el.getAttribute('data-bid')) return;                 // 已有固定锚点：跳过，不占用动态编号
+    var sec = el.closest('section[id]');
+    var sid = sec ? sec.id : 'x';
+    var bid;
+    do { cnt[sid] = (cnt[sid] || 0) + 1; bid = sid + '-' + cnt[sid]; } while (fixed[bid]);   // 跳过已固定编号
+    el.setAttribute('data-bid', bid);                        // 例如 s4-12：第 4 节第 12 个块
+  });
+}
+
+/* 块内偏移：以块内「纯文本」计数（不受 <b>/<code> 等既有标签影响，也不受标注包裹影响） */
+function offsetOf(block, node, off){
+  var r = document.createRange();
+  r.selectNodeContents(block);
+  try { r.setEnd(node, off); } catch(e){ return 0; }
+  return r.toString().length;
+}
+function blockOf(node){
+  var el = node && (node.nodeType === 1 ? node : node.parentElement);
+  if (!el) return null;
+  if (el.closest('summary')) return null;          // 折叠摘要行不参与标注
+  var b = el.closest(BLOCK_SEL);
+  return (b && allBlocks.indexOf(b) >= 0) ? b : null;
+}
+
+/* ================= 4. 选区解析（支持跨段选择） ================= */
+function getSelectionInfo(){
+  var sel = window.getSelection();
+  if (!sel || sel.isCollapsed || sel.rangeCount === 0) return null;
+  var range = sel.getRangeAt(0);
+  if (range.collapsed) return null;
+  var sb = blockOf(range.startContainer), eb = blockOf(range.endContainer);
+  if (!sb || !eb) return null;
+  var i1 = allBlocks.indexOf(sb), i2 = allBlocks.indexOf(eb);
+  if (i1 < 0 || i2 < 0) return null;
+  if (i1 > i2) { var t = i1; i1 = i2; i2 = t; }
+  var segs = [];
+  for (var i = i1; i <= i2; i++){
+    var blk = allBlocks[i];
+    var len = blk.textContent.length;
+    var s = (i === i1) ? offsetOf(blk, range.startContainer, range.startOffset) : 0;
+    var e = (i === i2) ? offsetOf(blk, range.endContainer, range.endOffset) : len;
+    if (e > s && blk.textContent.slice(s, e).trim().length > 0){
+      segs.push({ bid: blk.getAttribute('data-bid'), start: s, end: e, quote: blk.textContent.slice(s, e) });
+    }
+  }
+  if (!segs.length) return null;
+  var rect = null;
+  try { if (range.getBoundingClientRect) rect = range.getBoundingClientRect(); } catch(e){ rect = null; }
+  if ((!rect || (rect.width === 0 && rect.height === 0)) && allBlocks[i1]){
+    try { rect = allBlocks[i1].getBoundingClientRect(); } catch(e2){ rect = null; }
+  }
+  if (!rect) rect = { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 };
+  return { segs: segs, rect: rect };
+}
+
+/* ================= 5. 渲染：还原快照 → 按边界切分 → 嵌套包裹 ================= */
+function renderBlock(bid){
+  var block = blockEl(bid);
+  if (!block) return;
+  if (!(bid in origHTML)) origHTML[bid] = block.innerHTML;   // 首次渲染前拍快照
+  block.innerHTML = origHTML[bid];                           // 每次都从原稿重建，避免包裹层叠加/错乱
+  var anns = state.annotations.filter(function(a){ return a.bid === bid && !a.orphan; });
+  if (!anns.length) return;
+
+  var bset = {};
+  anns.forEach(function(a){ bset[a.start] = 1; bset[a.end] = 1; });
+  var bounds = Object.keys(bset).map(Number).sort(function(x, y){ return x - y; });
+
+  var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null);
+  var nodes = [], pos = 0, n;
+  while ((n = walker.nextNode())) { nodes.push({ node: n, start: pos, end: pos + n.nodeValue.length }); pos += n.nodeValue.length; }
+
+  nodes.forEach(function(item){
+    var node = item.node, text = node.nodeValue, ns = item.start, ne = item.end;
+    var covered = anns.some(function(a){ return a.start <= ns && a.end >= ne; });
+    var cuts = bounds.filter(function(b){ return b > ns && b < ne; });
+    if (!covered && !cuts.length) return;
+    var pts = [0].concat(cuts.map(function(c){ return c - ns; }), [text.length]);
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < pts.length - 1; i++){
+      var a0 = ns + pts[i], b0 = ns + pts[i+1];
+      var seg = text.slice(pts[i], pts[i+1]);
+      if (!seg) continue;
+      var cover = anns.filter(function(a){ return a.start <= a0 && a.end >= b0; });
+      if (!cover.length) { frag.appendChild(document.createTextNode(seg)); continue; }
+      // 外层 = 范围更长 / 创建更早的标注，内层依次嵌套，重叠标注互不覆盖
+      cover.sort(function(x, y){ return (y.end - y.start) - (x.end - x.start) || (x.created - y.created) || (x.id < y.id ? -1 : 1); });
+      var outer = null, cur = null;
+      cover.forEach(function(a){
+        var w = document.createElement('span');
+        w.className = 'ann ' + (a.type === 'highlight' ? 'ann-hl' : a.type === 'bold' ? 'ann-bold' : 'ann-note');
+        if (a.type === 'highlight') w.style.setProperty('--hl', COLORS[a.color] || COLORS.yellow);
+        w.setAttribute('data-aid', a.id);
+        w.setAttribute('data-gid', a.groupId);
+        w.title = a.type === 'highlight' ? '高亮标注' : a.type === 'bold' ? '加粗标注' : '点击查看 / 编辑备注';
+        if (!outer) { outer = w; cur = w; } else { cur.appendChild(w); cur = w; }
+      });
+      cur.textContent = seg;
+      frag.appendChild(outer);
+    }
+    if (node.parentNode) node.parentNode.replaceChild(frag, node);
+  });
+
+  // 备注角标：同一备注组只在最后一个片段后加编号
+  var noteGids = [];
+  anns.forEach(function(a){ if (a.type === 'note' && noteGids.indexOf(a.groupId) < 0) noteGids.push(a.groupId); });
+  noteGids.forEach(function(gid){
+    var wraps = block.querySelectorAll('.ann-note[data-gid="' + gid + '"]');
+    if (!wraps.length) return;
+    var last = wraps[wraps.length - 1];
+    var dot = document.createElement('span');
+    dot.className = 'ann-dot';
+    dot.setAttribute('data-n', noteNo(gid));   // 用 CSS attr() 渲染，避免污染块内 textContent/偏移
+    dot.setAttribute('aria-hidden', 'true');
+    last.appendChild(dot);
+  });
+}
+function noteNo(gid){
+  var a = state.annotations.filter(function(x){ return x.groupId === gid && x.noteId; })[0];
+  if (!a) return '•';
+  var ids = [];
+  state.annotations.forEach(function(x){ if (!x.orphan && x.noteId && ids.indexOf(x.noteId) < 0) ids.push(x.noteId); });
+  ids.sort(function(x, y){ return (state.notes[x].created || 0) - (state.notes[y].created || 0); });
+  var i = ids.indexOf(a.noteId);
+  return i >= 0 ? String(i + 1) : '•';
+}
+function renderAll(){
+  var bids = {};
+  state.annotations.forEach(function(a){ if (!a.orphan) bids[a.bid] = 1; });
+  Object.keys(bids).forEach(renderBlock);
+}
+
+/* ================= 6. 定位修复（原文变动时的兼容兜底） ================= */
+function resolveAnnotations(){
+  state.annotations.forEach(function(a){
+    a.orphan = false;
+    var b = blockEl(a.bid);
+    if (b && b.textContent.slice(a.start, a.end) === a.quote) return;   // 锚点仍然命中
+    var secId = String(a.bid || '').split('-')[0];
+    var same = allBlocks.filter(function(x){ var s = x.closest('section[id]'); return s && s.id === secId; });
+    var hit = findQuote(same, a.quote) || findQuote(allBlocks, a.quote);  // 先同节、再全文
+    if (hit){ a.bid = hit.block.getAttribute('data-bid'); a.start = hit.start; a.end = hit.start + a.quote.length; return; }
+    a.orphan = true;   // 找不到也不删除，数据保留在列表里
+  });
+}
+function findQuote(blocks, q){
+  if (!q) return null;
+  for (var i = 0; i < blocks.length; i++){
+    var idx = blocks[i].textContent.indexOf(q);
+    if (idx >= 0) return { block: blocks[i], start: idx };
+  }
+  return null;
+}
+
+/* ================= 7. 选区浮层 ================= */
+function updateToolbar(){
+  var tb = document.getElementById('ann-toolbar');
+  var info = getSelectionInfo();
+  if (!info){ tb.classList.remove('show'); return; }
+  tb.classList.add('show');
+  var tw = tb.offsetWidth, th = tb.offsetHeight;
+  var r = info.rect;
+  var left = Math.max(8, Math.min(r.left + r.width / 2 - tw / 2, window.innerWidth - tw - 8));
+  var top = r.top - th - 10;
+  if (top < 8) top = r.bottom + 10;
+  tb.style.left = left + 'px';
+  tb.style.top = top + 'px';
+}
+function hideToolbar(){ var tb = document.getElementById('ann-toolbar'); if (tb) tb.classList.remove('show'); }
+
+/* ================= 8. 新增标注 ================= */
+function applyAnnotation(type, color){
+  var info = getSelectionInfo();
+  if (!info) return;
+  var gid = uid('g');
+  var noteId = type === 'note' ? uid('n') : null;
+  info.segs.forEach(function(seg){
+    state.annotations.push({
+      id: uid('a'), bid: seg.bid, start: seg.start, end: seg.end, quote: seg.quote,
+      type: type, color: type === 'highlight' ? (COLORS[color] ? color : 'yellow') : null,
+      groupId: gid, noteId: noteId, created: Date.now()
+    });
+  });
+  if (type === 'note') state.notes[noteId] = { text: '', created: Date.now(), updated: Date.now() };
+  save();
+  info.segs.forEach(function(s){ renderBlock(s.bid); });
+  clearSelection();
+  hideToolbar();
+  refreshUI();
+  if (type === 'note') openPopover(gid, 'edit');
+}
+
+/* ================= 9. 备注 / 高亮 / 加粗 弹层 ================= */
+function groupAnns(gid){
+  return state.annotations.filter(function(a){ return a.groupId === gid && !a.orphan; })
+    .sort(function(a, b){ return allBlocks.indexOf(blockEl(a.bid)) - allBlocks.indexOf(blockEl(b.bid)) || a.start - b.start; });
+}
+function anchorRect(gid){
+  var els = document.querySelectorAll('.ann[data-gid="' + gid + '"]');
+  if (!els.length) return null;
+  return els[els.length - 1].getBoundingClientRect();
+}
+function placePop(el, r){
+  var pw = el.offsetWidth, ph = el.offsetHeight;
+  var left = Math.max(8, Math.min(r.left, window.innerWidth - pw - 8));
+  var top = r.bottom + 8;
+  if (top + ph > window.innerHeight - 8) top = Math.max(8, r.top - ph - 8);
+  el.style.left = left + 'px';
+  el.style.top = top + 'px';
+}
+function openPopover(gid, mode){
+  var pop = document.getElementById('ann-pop');
+  var anns = groupAnns(gid);
+  if (!anns.length) return;
+  activeGid = gid; popMode = mode || 'view';
+  var type = anns[0].type, noteId = anns[0].noteId;
+  var quote = anns.map(function(a){ return a.quote; }).join(' … ');
+  if (quote.length > 90) quote = quote.slice(0, 90) + '…';
+  var typeName = type === 'highlight' ? '高亮' : type === 'bold' ? '加粗' : '备注';
+  var html = '<div class="pop-head"><span class="pop-badge ' + type + '">' + typeName + '</span>'
+    + '<span class="pop-time">' + nowStr(anns[0].created) + '</span>'
+    + '<button class="pop-x" data-pop="close" title="关闭">×</button></div>'
+    + '<div class="pop-quote">“' + esc(quote) + '”</div>';
+
+  if (type === 'note'){
+    var note = state.notes[noteId] || { text: '', updated: anns[0].created };
+    if (popMode === 'edit'){
+      html += '<div class="pop-body"><textarea id="ann-note-input" placeholder="写下你的备注…（Ctrl/⌘ + Enter 保存）">' + esc(note.text) + '</textarea></div>'
+        + '<div class="pop-foot"><button class="btn primary" data-pop="save">保存</button><button class="btn" data-pop="cancel">取消</button></div>';
+    } else {
+      html += '<div class="pop-body note-text">' + (note.text ? esc(note.text).replace(/\n/g, '<br>') : '<span class="muted">（暂无内容）</span>') + '</div>'
+        + '<div class="pop-foot"><span class="pop-meta">更新于 ' + nowStr(note.updated) + '</span><span class="spacer"></span>'
+        + '<button class="btn" data-pop="edit">编辑</button><button class="btn danger" data-pop="del">删除</button></div>';
+    }
+  } else if (type === 'highlight'){
+    html += '<div class="pop-body"><div class="swatch-row"><span class="muted">颜色</span>'
+      + Object.keys(COLORS).map(function(c){
+          return '<button class="dot' + (anns[0].color === c ? ' on' : '') + '" data-pop="color" data-color="' + c + '" style="--c:' + COLORS[c] + '" title="' + c + '"></button>';
+        }).join('')
+      + '</div></div><div class="pop-foot"><span class="pop-meta">点击正文标注可再次修改</span><span class="spacer"></span>'
+      + '<button class="btn danger" data-pop="del">删除</button></div>';
+  } else {
+    html += '<div class="pop-foot"><span class="pop-meta">加粗标注 · 仅改变字重</span><span class="spacer"></span>'
+      + '<button class="btn danger" data-pop="del">删除</button></div>';
+  }
+  pop.innerHTML = html;
+  pop.classList.add('show');
+  var r = anchorRect(gid);
+  if (r) placePop(pop, r);
+  document.querySelectorAll('.ann.active').forEach(function(el){ el.classList.remove('active'); });
+  document.querySelectorAll('.ann[data-gid="' + gid + '"]').forEach(function(el){ el.classList.add('active'); });
+  if (popMode === 'edit'){
+    var ta = document.getElementById('ann-note-input');
+    if (ta){
+      ta.focus();
+      ta.setSelectionRange(ta.value.length, ta.value.length);
+      ta.addEventListener('keydown', function(e){
+        if ((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); var b = pop.querySelector('[data-pop="save"]'); if (b) b.click(); }
+      });
+    }
+  }
+}
+function closePopover(){
+  if (popMode === 'edit' && activeGid){
+    var anns = groupAnns(activeGid);
+    var nid = anns[0] && anns[0].noteId;
+    if (nid && state.notes[nid] && !(state.notes[nid].text || '').trim()) deleteGroup(activeGid);
+  }
+  activeGid = null; popMode = 'view';
+  var pop = document.getElementById('ann-pop');
+  if (pop) pop.classList.remove('show');
+  document.querySelectorAll('.ann.active').forEach(function(el){ el.classList.remove('active'); });
+}
+function deleteGroup(gid){
+  var anns = state.annotations.filter(function(a){ return a.groupId === gid; });
+  if (!anns.length) return;
+  var bids = {}, noteId = null;
+  anns.forEach(function(a){ bids[a.bid] = 1; if (a.noteId) noteId = a.noteId; });
+  state.annotations = state.annotations.filter(function(a){ return a.groupId !== gid; });
+  if (noteId && !state.annotations.some(function(a){ return a.noteId === noteId; })) delete state.notes[noteId];
+  save();
+  Object.keys(bids).forEach(renderBlock);
+  refreshUI();
+}
+function setColor(gid, color){
+  if (!COLORS[color]) return;
+  state.annotations.forEach(function(a){ if (a.groupId === gid && a.type === 'highlight') a.color = color; });
+  save();
+  groupAnns(gid).forEach(function(a){ renderBlock(a.bid); });
+  refreshUI();
+}
+
+/* ================= 10. 标注列表（抽屉） ================= */
+function renderDrawer(){
+  var dr = document.getElementById('ann-drawer');
+  if (!dr || !dr.classList.contains('open')) return;
+  var gids = [];
+  state.annotations.forEach(function(a){ if (gids.indexOf(a.groupId) < 0) gids.push(a.groupId); });
+  var items = gids.map(function(gid){
+    var anns = state.annotations.filter(function(a){ return a.groupId === gid; });
+    var live = anns.filter(function(a){ return !a.orphan; });
+    var first = live[0] || anns[0];
+    var quote = live.map(function(a){ return a.quote; }).join(' … ') || first.quote || '（原文已变化）';
+    if (quote.length > 70) quote = quote.slice(0, 70) + '…';
+    var note = first.noteId ? state.notes[first.noteId] : null;
+    var typeName = first.type === 'highlight' ? '高亮' : first.type === 'bold' ? '加粗' : '备注';
+    return '<div class="dr-item' + (live.length ? '' : ' orphan') + '" data-gid="' + gid + '">'
+      + '<div class="dr-top"><span class="pop-badge ' + first.type + '">' + typeName + '</span>'
+      + (note && note.text ? '<span class="dr-note-txt">' + esc(note.text) + '</span>' : '')
+      + '</div>'
+      + '<div class="dr-quote">“' + esc(quote) + '”</div>'
+      + (live.length ? '' : '<div class="dr-warn">原文已改动，暂时无法定位（标注数据已保留）</div>')
+      + '<div class="dr-foot"><span class="dr-time">' + nowStr(first.created) + '</span><span class="spacer"></span>'
+      + (live.length ? '<button class="btn" data-dr="loc">定位</button>' : '')
+      + '<button class="btn danger" data-dr="del">删除</button></div></div>';
+  }).join('');
+  dr.innerHTML = '<div class="dr-head"><b>我的标注</b><span class="dr-count">' + gids.length + ' 条</span><button class="pop-x" data-dr="close" title="关闭">×</button></div>'
+    + '<div class="dr-body">' + (items || '<div class="dr-empty">还没有标注。<br>在正文中选中文字 → 点击浮出的「高亮 / 加粗 / 备注」即可添加。<br>每次改动都会立即自动保存（浏览器本地存储 + 本地保存服务 data/annotations.json）；换设备可用「导出 / 导入 JSON」迁移。</div>') + '</div>'
+    + '<div class="dr-foot-bar"><div class="dr-save" id="dr-save"></div><button class="btn" data-dr="export">导出 JSON</button><button class="btn" data-dr="import">导入 JSON</button><button class="btn danger" data-dr="clear">清空</button></div>';
+  updateSaveBadge();
+}
+function updateFab(){
+  var gids = {};
+  state.annotations.forEach(function(a){ gids[a.groupId] = 1; });
+  var n = Object.keys(gids).length;
+  var fab = document.getElementById('ann-fab');
+  if (fab) fab.innerHTML = '✎ 标注' + (n ? '<span class="fab-n">' + n + '</span>' : '');
+}
+function refreshUI(){ updateFab(); renderDrawer(); }
+
+/* ================= 11. 本地存储 / 导入导出 / 兼容迁移 ================= */
+function stamp(st){
+  if (!st) return 0;
+  if (st.savedAt) return st.savedAt;
+  var m = 0;
+  (st.annotations || []).forEach(function(a){ if (a && a.created > m) m = a.created; });
+  for (var k in (st.notes || {})){ var n = st.notes[k]; if (n && n.updated > m) m = n.updated; }
+  return m;
+}
+function strictlyNewer(a, b){
+  if (!a) return false;
+  if (!b) return true;
+  var sa = stamp(a), sb = stamp(b);
+  if (sa !== sb) return sa > sb;
+  if ((a.seq || 0) !== (b.seq || 0)) return (a.seq || 0) > (b.seq || 0);
+  return (a.annotations || []).length > (b.annotations || []).length;
+}
+function persistLocal(){
+  try { localStorage.setItem(KEY, JSON.stringify(state)); saveInfo.local = true; return true; }
+  catch(e){ if (saveInfo.local !== false) console.warn('浏览器本地存储不可用：', e); saveInfo.local = false; return false; }
+}
+/* 每次标注变更后调用：更新 savedAt → 写浏览器本地存储 → 250ms 内写本地保存服务（磁盘） */
+function save(){
+  saveInfo.userDirty = true;
+  state.savedAt = Date.now();
+  persistLocal();
+  queueServerSave();
+  updateSaveBadge();
+}
+/* —— 本地保存服务：失败会保留 dirty 并自动重试（5 秒一次），离开页面用 sendBeacon 兜底 —— */
+function queueServerSave(){
+  saveInfo.dirty = true;
+  clearTimeout(saveInfo.timer);
+  saveInfo.timer = setTimeout(flushServerSave, 250);
+  updateSaveBadge();
+}
+function flushServerSave(){
+  if (!saveInfo.dirty || saveInfo.inflight) return;
+  if (!window.fetch){ saveInfo.server = false; updateSaveBadge(); return; }
+  saveInfo.dirty = false;
+  saveInfo.inflight = true;
+  updateSaveBadge();
+  fetch(SAVE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(state), cache: 'no-store' })
+    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(){
+      saveInfo.inflight = false;
+      saveInfo.server = true;
+      saveInfo.lastOkAt = Date.now();
+      if (saveInfo.dirty) flushServerSave();
+      updateSaveBadge();
+    })
+    .catch(function(err){
+      saveInfo.inflight = false;
+      saveInfo.server = false;
+      saveInfo.err = String((err && err.message) || err);
+      saveInfo.dirty = true;
+      updateSaveBadge();
+    });
+}
+function syncWithServer(){
+  if (!window.fetch){ saveInfo.server = false; updateSaveBadge(); return; }
+  if (saveInfo.syncing) return;
+  saveInfo.syncing = true;
+  fetch(SAVE_URL, { method: 'GET', cache: 'no-store' })
+    .then(function(r){
+      if (r.status === 204) return null;
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function(remote){
+      saveInfo.syncing = false;
+      saveInfo.server = true;
+      if (remote && remote.annotations && !saveInfo.userDirty && strictlyNewer(remote, state)){
+        var oldBids = {};
+        state.annotations.forEach(function(a){ oldBids[a.bid] = 1; });
+        state = migrate(remote);
+        resolveAnnotations();
+        state.annotations.forEach(function(a){ if (!a.orphan) oldBids[a.bid] = 1; });
+        Object.keys(oldBids).forEach(renderBlock);
+        refreshUI();
+        persistLocal();
+        updateSaveBadge();
+        toast('已从本地保存服务恢复最新标注（' + state.annotations.length + ' 条）');
+        return;
+      }
+      if (state.annotations.length && (!remote || strictlyNewer(state, remote))){
+        queueServerSave();
+      } else {
+        updateSaveBadge();
+      }
+    })
+    .catch(function(err){
+      saveInfo.syncing = false;
+      saveInfo.server = false;
+      saveInfo.err = String((err && err.message) || err);
+      updateSaveBadge();
+    });
+}
+function saveStateText(){
+  if (saveInfo.inflight || saveInfo.dirty) return { cls: 'syncing', text: '◌ 保存中…' };
+  if (saveInfo.server === true){
+    var t = new Date(saveInfo.lastOkAt || Date.now());
+    return { cls: 'ok', text: '✓ 已自动保存 ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + ':' + pad(t.getSeconds()) };
+  }
+  if (saveInfo.local === true) return { cls: 'warn', text: '⚠ 已存浏览器，未连保存服务' };
+  if (saveInfo.server === null) return { cls: 'syncing', text: '◌ 正在连接保存服务…' };
+  return { cls: 'err', text: '⚠ 未保存到磁盘！点此查看' };
+}
+function updateSaveBadge(){
+  var el = document.getElementById('ann-save');
+  if (el){
+    var st = saveStateText();
+    el.className = 'ann-save ' + st.cls;
+    el.textContent = st.text;
+    el.title = saveInfo.server === false
+      ? '标注未连接保存服务（点此查看；面板里可双击打开启动文件或保存位置）'
+      : '标注自动保存状态（点击查看详情）';
+  }
+  var drs = document.getElementById('dr-save');
+  if (drs){
+    var s2 = saveStateText();
+    drs.textContent = s2.text + (saveInfo.server === true ? '（浏览器 + 本地文件）' : '');
+    drs.className = 'dr-save ' + s2.cls;
+  }
+  var bn = document.getElementById('ann-save-banner');
+  if (bn){
+    bn.style.display = (saveInfo.server === false && saveInfo.local === false && !saveInfo.bannerClosed) ? 'flex' : 'none';
+  }
+  var spOpen = document.getElementById('save-panel');
+  if (spOpen && spOpen.classList.contains('show')) renderSavePanel();
+}
+/* —— 保存状态面板：点击左下角状态徽标打开；未连接时可双击打开启动文件 / 保存位置 —— */
+function svcDir(){
+  try{
+    if (location.protocol === 'file:'){
+      var p = decodeURIComponent(location.pathname || '');
+      var i = p.lastIndexOf('/');
+      if (i > 0) return p.slice(0, i) + '/标注保存服务';
+    }
+  }catch(e){}
+  return SVC_DIR_DEFAULT || '';
+}
+function svcPaths(){
+  var d = svcDir();
+  return { dir: d, cmd: d ? (d + '/启动标注保存服务.command') : '', data: d ? (d + '/data/annotations.json') : '' };
+}
+/* 打开本地入口：mlannot://start → 打开「启动标注保存服务.command」（等同在访达双击，启动保存服务）
+   mlannot://reveal → 在访达中显示该保存位置（文件已选中）。仅未连接（saveInfo.server === false）时可用。 */
+function openLocalEntry(kind){
+  if (saveInfo.server !== false){
+    toast('保存服务已连接，无需打开启动文件');
+    return;
+  }
+  var url = 'mlannot://' + (kind === 'reveal' ? 'reveal' : 'start');
+  var a = document.createElement('a');
+  a.href = url; a.style.display = 'none';
+  document.body.appendChild(a);
+  try { a.click(); } catch(e){}
+  setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); }, 200);
+  toast(kind === 'reveal' ? '正在打开保存位置…' : '正在启动保存服务，页面会在 5 秒内自动重连…');
+}
+function renderSavePanel(){
+  var box = document.getElementById('sp-rows'), conn = document.getElementById('sp-conn');
+  if (!box || !conn) return;
+  var localTxt = saveInfo.local === true ? '可用' : (saveInfo.local === false ? '不可用（当前页面被浏览器隔离）' : '未知');
+  var srvCls = saveInfo.server === true ? 'ok' : (saveInfo.server === false ? 'bad' : '');
+  var srvTxt = saveInfo.server === true ? '已连接' : (saveInfo.server === false ? '未连接' + (saveInfo.err ? '（' + saveInfo.err + '）' : '') : '检测中…');
+  var st = stamp(state);
+  var P = svcPaths();
+  box.innerHTML = ''
+    + '<div class="sp-row"><span class="k">浏览器本地存储</span><span class="v">' + localTxt + '</span></div>'
+    + '<div class="sp-row"><span class="k">本地保存服务（127.0.0.1:51803）</span><span class="v ' + srvCls + '">' + esc(srvTxt) + '</span></div>'
+    + '<div class="sp-row"><span class="k">当前标注</span><span class="v">' + state.annotations.length + ' 条 / 备注 ' + Object.keys(state.notes || {}).length + ' 条</span></div>'
+    + '<div class="sp-row"><span class="k">最近一次变更</span><span class="v">' + (st ? nowStr(st) : '—') + '</span></div>';
+  if (saveInfo.server === false){
+    if (!P.dir){
+      conn.innerHTML = '<div class="sp-tip">未配置本地保存服务目录：标注目前只保存在浏览器本地存储。部署方法见技能 references/html-conventions.md 第 6 节（scripts/setup_annot_service.py）。</div>';
+      return;
+    }
+    conn.innerHTML = ''
+      + '<div class="sp-sec">'
+      +   '<div class="sp-sec-t">未连接 —— 双击下面任一项即可打开，不用再去文件夹里找</div>'
+      +   '<div class="sp-file" id="sp-start" role="button" tabindex="0" title="双击打开：启动本地保存服务"><span class="sp-ico">📄</span><span class="sp-meta"><span class="sp-fname">启动标注保存服务.command</span><span class="sp-fpath">' + esc(P.cmd) + '</span></span></div>'
+      +   '<div class="sp-file" id="sp-reveal" role="button" tabindex="0" title="双击打开：在访达中显示保存位置"><span class="sp-ico">📁</span><span class="sp-meta"><span class="sp-fname">标注保存服务（保存位置）</span><span class="sp-fpath">' + esc(P.dir) + '</span></span></div>'
+      +   '<div class="sp-tip">· 双击 .command：打开该文件（等同在访达双击），保存服务启动后本页 5 秒内自动重连，并把浏览器里的标注补存到磁盘。<br>'
+      +   '· 双击文件夹：在访达中显示保存位置（文件已选中）。<br>'
+      +   '· 首次双击时浏览器会询问「要打开“标注保存服务”吗？」，点「打开」即可；勾选“始终允许”后不再询问。</div>'
+      + '</div>';
+  } else if (saveInfo.server === true){
+    conn.innerHTML = '<div class="sp-ok">✓ 已连接本地保存服务，无需打开启动文件；标注已实时写入 <code>' + esc(P.data || 'data/annotations.json') + '</code>。</div>';
+  } else {
+    conn.innerHTML = '<div class="sp-tip">正在连接保存服务…（连接失败后才会出现“双击打开启动文件”的入口）</div>';
+  }
+}
+function openSavePanel(){
+  var sp = document.getElementById('save-panel');
+  if (!sp) return;
+  renderSavePanel();
+  sp.classList.add('show');
+}
+function closeSavePanel(){
+  var sp = document.getElementById('save-panel');
+  if (sp) sp.classList.remove('show');
+}
+function showSaveDetail(){ openSavePanel(); }
+function migrate(raw){
+  var data = raw;
+  if (Array.isArray(data)) data = { v: 1, seq: 0, annotations: data, notes: {} };   // 兼容：早期直接存数组
+  if (!data || typeof data !== 'object') data = {};
+  data.v = 1;
+  data.seq = data.seq || 0;
+  data.notes = data.notes || {};
+  data.annotations = Array.isArray(data.annotations) ? data.annotations : [];
+  var fixed = [];
+  data.annotations.forEach(function(a){
+    if (!a || typeof a !== 'object') return;
+    var item = {
+      id: a.id || uid('a'),
+      bid: a.bid || a.block || '',
+      start: Number(a.start) || 0,
+      end: Number(a.end) || 0,
+      quote: a.quote || a.text || '',
+      type: a.type || 'highlight',
+      color: (a.type === 'highlight') ? (COLORS[a.color] ? a.color : 'yellow') : null,
+      groupId: a.groupId || a.id || ('g' + (a.start || 0)),
+      noteId: a.noteId || null,
+      created: a.created || a.createdAt || Date.now()
+    };
+    // 兼容旧格式：备注文本内联在 annotation.note 上
+    if (item.type === 'note' && !item.noteId){
+      var nid = 'n' + item.id;
+      var txt = (typeof a.note === 'string') ? a.note : (a.note && a.note.text) || '';
+      data.notes[nid] = { text: txt, created: item.created, updated: (a.note && a.note.updated) || item.created };
+      item.noteId = nid;
+    }
+    if (item.type === 'note' && !data.notes[item.noteId]) data.notes[item.noteId] = { text: '', created: item.created, updated: item.created };
+    if (item.end <= item.start) return;   // 无效范围直接丢弃
+    fixed.push(item);
+  });
+  data.annotations = fixed;
+  return data;
+}
+var seededCount = 0;
+function load(){
+  /* 读取顺序：浏览器本地存储、文件内嵌快照，谁新用谁；服务端最新数据由 syncWithServer() 异步合并 */
+  var local = null, raw = null;
+  try { raw = localStorage.getItem(KEY); saveInfo.local = true; } catch(e){ console.warn('读取标注失败：', e); saveInfo.local = false; }
+  if (raw){
+    try { local = migrate(JSON.parse(raw)); }
+    catch(e){ console.warn('读取标注失败：', e); }
+  }
+  var seed = null, seedEl = document.getElementById('ml-ann-seed');
+  if (seedEl){
+    try { seed = migrate(JSON.parse(seedEl.textContent)); } catch(e){ console.warn('读取内嵌标注快照失败：', e); }
+  }
+  if (local && (!seed || !strictlyNewer(seed, local))){
+    state = local;
+  } else if (seed){
+    state = seed;
+    seededCount = seed.annotations.length;
+  }
+  if (state.annotations.length || Object.keys(state.notes || {}).length) persistLocal();
+}
+function exportJSON(){
+  var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '复习指南-标注备份.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1200);
+  toast('已导出标注备份');
+}
+function importJSON(file){
+  var reader = new FileReader();
+  reader.onload = function(){
+    try {
+      var data = migrate(JSON.parse(reader.result));
+      if (!confirm('导入将覆盖当前全部标注（' + state.annotations.length + ' 条 → ' + data.annotations.length + ' 条），确定继续？')) return;
+      state = data;
+      save();
+      resolveAnnotations();
+      renderAll();
+      refreshUI();
+      toast('已导入 ' + state.annotations.length + ' 条标注');
+    } catch(e){ alert('导入失败：文件不是有效的标注 JSON'); }
+  };
+  reader.readAsText(file);
+}
+
+/* ================= 12. 界面搭建与事件 ================= */
+function buildUI(){
+  var t = document.createElement('div');
+  t.id = 'ann-toolbar';
+  t.innerHTML = '<span class="tb-lab">高亮</span>'
+    + '<button class="dot" data-act="hl" data-color="yellow" style="--c:#ffe066" title="黄色高亮"></button>'
+    + '<button class="dot" data-act="hl" data-color="green" style="--c:#b2f2bb" title="绿色高亮"></button>'
+    + '<button class="dot" data-act="hl" data-color="blue" style="--c:#a5d8ff" title="蓝色高亮"></button>'
+    + '<button class="dot" data-act="hl" data-color="pink" style="--c:#ffc9de" title="粉色高亮"></button>'
+    + '<span class="tb-sep"></span>'
+    + '<button data-act="bold" title="加粗标注"><b>B</b> 加粗</button>'
+    + '<button data-act="note" title="添加备注">✎ 备注</button>';
+  document.body.appendChild(t);
+
+  var p = document.createElement('div'); p.id = 'ann-pop'; document.body.appendChild(p);
+
+  var fab = document.createElement('button');
+  fab.id = 'ann-fab'; fab.type = 'button'; fab.title = '查看 / 管理我的标注';
+  document.body.appendChild(fab);
+
+  var dr = document.createElement('aside'); dr.id = 'ann-drawer'; document.body.appendChild(dr);
+
+  var toastEl = document.createElement('div'); toastEl.id = 'ann-toast'; document.body.appendChild(toastEl);
+
+  var badge = document.createElement('div');
+  badge.id = 'ann-save'; badge.className = 'ann-save syncing'; badge.setAttribute('role', 'status');
+  badge.textContent = '◌ 正在连接保存服务…';
+  document.body.appendChild(badge);
+
+  var banner = document.createElement('div');
+  banner.id = 'ann-save-banner';
+  banner.innerHTML = '<span>⚠ 标注还没有保存到磁盘：当前页面既不能用浏览器本地存储，也没连上本地保存服务。请点左下角保存状态，在面板里双击「启动标注保存服务.command」启动保存服务（页面会自动重连并补存），或点右下角「✎ 标注」→「导出 JSON」手动备份。</span><button type="button" id="ann-save-banner-x">知道了</button>';
+  banner.style.display = 'none';
+  document.body.appendChild(banner);
+
+  var sp = document.createElement('div');
+  sp.id = 'save-panel'; sp.setAttribute('role', 'dialog'); sp.setAttribute('aria-modal', 'true'); sp.setAttribute('aria-label', '标注自动保存状态');
+  sp.innerHTML = '<div class="sp-card"><div class="sp-head"><b>标注自动保存状态</b><button type="button" class="sp-x" id="sp-close" title="关闭">✕</button></div>'
+    + '<div class="sp-rows" id="sp-rows"></div><div id="sp-conn"></div>'
+    + '<div class="sp-foot">也可随时在右下角「✎ 标注」抽屉里用「导出 JSON」手动留一份备份。</div></div>';
+  document.body.appendChild(sp);
+
+  var file = document.createElement('input');
+  file.type = 'file'; file.accept = '.json,application/json'; file.id = 'ann-file'; file.style.display = 'none';
+  document.body.appendChild(file);
+}
+
+function bindEvents(){
+  var tb = document.getElementById('ann-toolbar');
+  var pop = document.getElementById('ann-pop');
+  var fab = document.getElementById('ann-fab');
+  var dr = document.getElementById('ann-drawer');
+  var file = document.getElementById('ann-file');
+
+  /* 选区浮层：阻止 mousedown 抢走选区 */
+  tb.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  tb.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'hl') applyAnnotation('highlight', btn.getAttribute('data-color'));
+    else if (act === 'bold') applyAnnotation('bold');
+    else if (act === 'note') applyAnnotation('note');
+  });
+
+  document.addEventListener('mouseup', function(e){
+    if (e.target.closest && (e.target.closest('#ann-toolbar') || e.target.closest('#ann-pop') || e.target.closest('#ann-drawer'))) return;
+    setTimeout(updateToolbar, 10);
+  });
+  document.addEventListener('keyup', function(e){
+    if (e.key === 'Shift' || e.shiftKey) setTimeout(updateToolbar, 10);
+  });
+  document.addEventListener('mousedown', function(e){
+    if (e.target.closest && e.target.closest('#ann-toolbar')) return;
+    var inPop = e.target.closest && e.target.closest('#ann-pop');
+    var inAnn = e.target.closest && e.target.closest('.ann');
+    if (!inPop && !inAnn){
+      hideToolbar();
+      if (pop.classList.contains('show')) closePopover();
+    }
+  }, true);
+
+  /* 点击已有标注 → 打开弹层 */
+  document.addEventListener('click', function(e){
+    var el = e.target.closest ? e.target.closest('.ann') : null;
+    if (!el) return;
+    var sel = window.getSelection();
+    if (sel && !sel.isCollapsed) return;      // 正在划选时不触发
+    var gid = el.getAttribute('data-gid');
+    if (!gid) return;
+    if (pop.classList.contains('show') && activeGid !== gid) closePopover();
+    openPopover(gid, 'view');
+  });
+
+  /* 弹层内操作 */
+  pop.addEventListener('click', function(e){
+    var b = e.target.closest('[data-pop]');
+    if (!b) return;
+    var act = b.getAttribute('data-pop');
+    var anns = groupAnns(activeGid);
+    var noteId = anns[0] && anns[0].noteId;
+    if (act === 'close' || act === 'cancel'){ closePopover(); }
+    else if (act === 'save'){
+      var ta = document.getElementById('ann-note-input');
+      var v = ta ? ta.value.trim() : '';
+      if (!v){ deleteGroup(activeGid); closePopover(); toast('备注为空，已取消该标注'); return; }
+      if (state.notes[noteId]){ state.notes[noteId].text = v; state.notes[noteId].updated = Date.now(); }
+      save();
+      openPopover(activeGid, 'view');
+      refreshUI();
+    }
+    else if (act === 'edit'){ openPopover(activeGid, 'edit'); }
+    else if (act === 'del'){ deleteGroup(activeGid); closePopover(); }
+    else if (act === 'color'){ setColor(activeGid, b.getAttribute('data-color')); openPopover(activeGid, 'view'); }
+  });
+
+  /* 悬浮按钮 / 抽屉 */
+  fab.addEventListener('click', function(){
+    dr.classList.add('open');
+    renderDrawer();
+  });
+  dr.addEventListener('click', function(e){
+    var b = e.target.closest('[data-dr]');
+    if (!b) return;
+    var act = b.getAttribute('data-dr');
+    if (act === 'close'){ dr.classList.remove('open'); return; }
+    if (act === 'export'){ exportJSON(); return; }
+    if (act === 'import'){ file.value = ''; file.click(); return; }
+    if (act === 'clear'){
+      if (!state.annotations.length) return;
+      if (!confirm('确定清空全部标注？此操作不可恢复（建议先导出 JSON 备份）。')) return;
+      var bids = {};
+      state.annotations.forEach(function(a){ bids[a.bid] = 1; });
+      state.annotations = []; state.notes = {};
+      save();
+      Object.keys(bids).forEach(renderBlock);
+      refreshUI();
+      toast('已清空全部标注');
+      return;
+    }
+    var item = b.closest('.dr-item');
+    var gid = item && item.getAttribute('data-gid');
+    if (!gid) return;
+    if (act === 'del'){ deleteGroup(gid); renderDrawer(); }
+    if (act === 'loc'){
+      var target = document.querySelector('.ann[data-gid="' + gid + '"]');
+      if (target){
+        var d = target.closest('details');
+        if (d) d.open = true;
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.remove('flash');
+        void target.offsetWidth;
+        target.classList.add('flash');
+      }
+    }
+  });
+
+  file.addEventListener('change', function(){
+    if (file.files && file.files[0]) importJSON(file.files[0]);
+  });
+
+  /* Esc 关闭浮层 / 抽屉 / 保存状态面板 */
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    hideToolbar();
+    if (pop.classList.contains('show')) closePopover();
+    dr.classList.remove('open');
+    closeSavePanel();
+  });
+
+  /* 自动保存：徽标点击看详情；横幅可关闭；离开页面前用 sendBeacon 兜底 */
+  var badgeEl = document.getElementById('ann-save');
+  if (badgeEl) badgeEl.addEventListener('click', showSaveDetail);
+  /* 保存状态面板：点遮罩 / ✕ 关闭；未连接时双击文件条目打开启动文件或保存位置 */
+  var spEl = document.getElementById('save-panel');
+  if (spEl){
+    spEl.addEventListener('click', function(e){
+      if (e.target === spEl || e.target.closest('#sp-close')){ closeSavePanel(); return; }
+      var f = e.target.closest('.sp-file');
+      if (f) toast('双击即可打开');
+    });
+    spEl.addEventListener('dblclick', function(e){
+      var f = e.target.closest('.sp-file');
+      if (!f) return;
+      e.preventDefault();
+      if (f.id === 'sp-start') openLocalEntry('start');
+      else if (f.id === 'sp-reveal') openLocalEntry('reveal');
+    });
+  }
+  var bx = document.getElementById('ann-save-banner-x');
+  if (bx) bx.addEventListener('click', function(){ saveInfo.bannerClosed = true; updateSaveBadge(); });
+  function beaconSave(){
+    if (!saveInfo.dirty || !navigator.sendBeacon) return;
+    try { navigator.sendBeacon(SAVE_URL, new Blob([JSON.stringify(state)], { type: 'text/plain;charset=UTF-8' })); } catch(e){}
+  }
+  window.addEventListener('pagehide', beaconSave);
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') beaconSave(); });
+}
+
+/* ================= 13. 初始化 ================= */
+function init(){
+  collectBlocks();
+  load();
+  buildUI();
+  bindEvents();
+  resolveAnnotations();
+  renderAll();
+  updateFab();
+  updateSaveBadge();
+  syncWithServer();
+  setInterval(function(){
+    if (saveInfo.dirty && !saveInfo.inflight) flushServerSave();
+    else if (saveInfo.server === false && !saveInfo.userDirty) syncWithServer();
+  }, 5000);
+  if (seededCount) toast('已恢复 ' + seededCount + ' 条标注（来自文件内备份）');
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+</script>
+</body>
+</html>
